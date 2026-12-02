@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mysql from 'mysql2/promise';
 import { env } from '../config/env.js';
+import { getBaseConnectionConfig } from '../config/db.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -12,10 +13,7 @@ async function migrate() {
 
   // Connect without database first so we can ensure the database exists.
   const connection = await mysql.createConnection({
-    host: env.db.host,
-    port: env.db.port,
-    user: env.db.user,
-    password: env.db.password,
+    ...getBaseConnectionConfig(),
     multipleStatements: true,
   });
 
